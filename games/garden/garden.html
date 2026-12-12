@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Garden Word Search Puzzle</title>
+
+    <meta
+      name="description"
+      content="Permainan pencarian kata bertema taman. Pilih level, temukan kata tersembunyi, dan raih skor tertinggi!"
+    />
+
+    <link rel="stylesheet" href="garden.css" />
+  </head>
+
+  <body>
+    <!-- ================= HEADER ================= -->
+    <header>
+      <div class="header">
+        <a class="home-button" href="../../index.html?menu=1">
+          🏠 <span>Home</span>
+        </a>
+        <div class="logo">
+          <span>🌿</span>
+          <span>Garden Puzzle</span>
+        </div>
+
+        <div class="header-stats">
+          <div class="stat-card">
+            <span class="stat-label">🏆 Skor</span>
+            <span class="stat-value" id="score">0</span>
+          </div>
+
+          <div class="stat-card">
+            <span class="stat-label">⏱️ Waktu</span>
+            <span class="stat-value" id="timer">03:00</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- ================= KONTEN UTAMA ================= -->
+    <main class="container">
+      <!-- HERO -->
+      <section class="hero">
+        <div class="hero-content">
+          <span class="badge">🌼 WORD SEARCH GAME</span>
+
+          <h1>Garden Word Search Puzzle</h1>
+
+          <p>
+            Temukan kata-kata tersembunyi di antara huruf-huruf. Latih
+            konsentrasi, uji ketelitian, dan selesaikan tantangan sebelum waktu
+            habis!
+          </p>
+        </div>
+
+        <div class="hero-illustration" aria-hidden="true">🌻🌱</div>
+      </section>
+
+      <!-- ================= PILIH LEVEL ================= -->
+      <section class="difficulty-card">
+        <div class="difficulty-info">
+          <span class="badge">🎯 ATUR TANTANGAN</span>
+
+          <h2>Level Kesulitan</h2>
+
+          <p>
+            Pilih tingkat kesulitan sesuai kemampuanmu. Waktu baru berjalan
+            setelah kamu menekan tombol mulai.
+          </p>
+        </div>
+
+        <div class="difficulty-container">
+          <label for="difficulty">Pilih Level:</label>
+
+          <select id="difficulty" name="difficulty">
+            <option value="easy">🌱 Easy — 5 Kata</option>
+            <option value="medium" selected>🌿 Medium — 8 Kata</option>
+            <option value="hard">🌳 Hard — 10 Kata</option>
+          </select>
+
+          <p id="difficultyInfo">Papan 10 × 10 · 8 kata · 3 menit</p>
+
+          <button type="button" id="startGameBtn" class="btn btn-primary">
+            ▶ Mulai Permainan
+          </button>
+        </div>
+      </section>
+
+      <!-- ================= AREA PERMAINAN ================= -->
+      <section class="game-layout">
+        <!-- PAPAN HURUF -->
+        <div class="game-card">
+          <div class="game-header">
+            <div>
+              <h2>🔎 Cari Kata Tersembunyi</h2>
+
+              <p>Pilih huruf pertama, lalu tarik sampai huruf terakhir.</p>
+            </div>
+
+            <div class="game-actions">
+              <button type="button" id="hintBtn" class="btn btn-warning">
+                💡 Petunjuk (3 tersisa)
+              </button>
+
+              <button type="button" id="resetBtn" class="btn btn-outline">
+                ↻ Reset
+              </button>
+            </div>
+          </div>
+
+          <!-- JavaScript membuat huruf di dalam elemen ini -->
+          <div
+            id="grid"
+            class="letter-grid game-not-started"
+            aria-label="Papan pencarian kata"
+          ></div>
+
+          <!-- PESAN PERMAINAN -->
+          <div id="message" role="status" aria-live="polite">
+            Pilih level, lalu tekan Mulai Permainan!
+          </div>
+        </div>
+
+        <!-- ================= SIDEBAR ================= -->
+        <aside class="sidebar">
+          <!-- DAFTAR KATA -->
+          <div class="words-card">
+            <h2>📋 Daftar Kata</h2>
+
+            <p class="words-description">
+              Temukan semua kata berikut di dalam papan.
+            </p>
+
+            <!-- JavaScript mengisi daftar kata secara otomatis -->
+            <div id="wordList"></div>
+
+            <!-- PROGRES -->
+            <div class="progress-section">
+              <div class="progress-header">
+                <span>Progres permainan</span>
+                <strong id="progress">0/8</strong>
+              </div>
+
+              <div
+                class="progress-track"
+                id="progressTrack"
+                role="progressbar"
+                aria-label="Progres menemukan kata"
+                aria-valuemin="0"
+                aria-valuemax="100"
+                aria-valuenow="0"
+              >
+                <div id="progressBar"></div>
+              </div>
+
+              <span id="progressText"> 0 dari 8 kata ditemukan </span>
+            </div>
+          </div>
+
+          <!-- TANTANGAN BONUS -->
+          <div class="bonus-card">
+            <h2>🌟 Tantangan Kamu</h2>
+
+            <p>
+              Temukan semua kata sebelum waktu habis. Gunakan petunjuk dengan
+              bijak dan raih skor 100!
+            </p>
+          </div>
+        </aside>
+      </section>
+
+      <!-- ================= PETUNJUK BERMAIN ================= -->
+      <section class="bonus-card">
+        <h2>🌱 Cara Bermain</h2>
+
+        <p>
+          <strong>1.</strong> Pilih level Easy, Medium, atau Hard.
+          <br />
+
+          <strong>2.</strong> Tekan tombol Mulai Permainan untuk memulai timer.
+          <br />
+
+          <strong>3.</strong> Cari kata pada daftar, lalu tarik huruf secara
+          horizontal, vertikal, atau diagonal.
+          <br />
+
+          <strong>4.</strong> Gunakan tombol Petunjuk jika kesulitan.
+          <br />
+
+          <strong>5.</strong> Temukan semua kata untuk menyelesaikan permainan!
+        </p>
+      </section>
+    </main>
+
+    <!-- ================= FOOTER ================= -->
+    <footer>
+      <p>🌿 Garden Word Search Puzzle &copy; <span id="currentYear"></span></p>
+
+      <p>Asah konsentrasi, temukan kata, dan nikmati permainannya!</p>
+    </footer>
+
+    <!-- ================= JAVASCRIPT ================= -->
+
+    <script>
+      document.getElementById("currentYear").textContent =
+        new Date().getFullYear();
+    </script>
+
+    <!-- LAYAR HASIL PERMAINAN -->
+    <div id="resultModal" class="result-modal" hidden>
+      <div
+        class="result-card"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="resultTitle"
+      >
+        <div id="resultIcon" class="result-icon">⏰</div>
+
+        <span class="result-badge">HASIL PERMAINAN</span>
+
+        <h2 id="resultTitle">Waktu Habis!</h2>
+
+        <p id="resultMessage">Waktu permainan sudah habis. Tetap semangat!</p>
+
+        <div class="final-score-box">
+          <span>Skor Akhir</span>
+          <strong id="finalScore">0</strong>
+          <small id="finalProgress">0 dari 8 kata ditemukan</small>
+        </div>
+
+        <div class="result-actions">
+          <button type="button" id="playAgainBtn" class="btn btn-primary">
+            🔄 Main Lagi
+          </button>
+
+          <button type="button" id="backToGameBtn" class="btn btn-outline">
+            🎮 Kembali ke Game
+          </button>
+        </div>
+      </div>
+    </div>
+    <script src="garden.js"></script>
+  </body>
+</html>

@@ -1,0 +1,1026 @@
+/* ==========================================
+   GARDEN WORD SEARCH PUZZLE
+   CSS LENGKAP DAN RESPONSIF
+========================================== */
+
+/* ---------- RESET DAN WARNA ---------- */
+
+:root {
+  --green-dark: #244b35;
+  --green: #477a50;
+  --green-light: #e4efdf;
+  --green-pale: #f2f7ee;
+
+  --cream: #fbf9f2;
+  --white: #ffffff;
+
+  --text: #283b2d;
+  --text-muted: #748075;
+
+  --border: #e3e9df;
+  --yellow: #f4cf73;
+  --red: #d9685c;
+
+  --shadow: 0 10px 30px rgba(39, 75, 48, 0.07);
+  --radius: 18px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  background: var(--cream);
+  color: var(--text);
+  font-family: "Segoe UI", Arial, sans-serif;
+  line-height: 1.6;
+}
+
+button,
+select {
+  font: inherit;
+}
+
+button {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:focus-visible,
+select:focus-visible {
+  outline: 3px solid var(--yellow);
+  outline-offset: 3px;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.home-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 10px 15px;
+  border-radius: 12px;
+  background: #fff;
+  color: #244b35;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+img {
+  max-width: 100%;
+}
+
+/* ---------- HEADER ---------- */
+
+header {
+  background: var(--white);
+  border-bottom: 1px solid var(--border);
+}
+
+.header,
+.navbar,
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+header .header,
+header .navbar,
+header .topbar {
+  width: min(1180px, calc(100% - 40px));
+  margin: 0 auto;
+  padding: 18px 0;
+}
+
+.logo,
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--green-dark);
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.header-stats {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.stat-card {
+  min-width: 100px;
+  padding: 10px 15px;
+  background: var(--green-pale);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  text-align: center;
+}
+
+.stat-label {
+  display: block;
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+.stat-value {
+  display: block;
+  color: var(--green-dark);
+  font-size: 19px;
+  font-weight: 800;
+}
+
+/* ---------- LAYOUT UTAMA ---------- */
+
+.container,
+main {
+  width: min(1180px, calc(100% - 40px));
+  margin-right: auto;
+  margin-left: auto;
+}
+
+main {
+  padding-top: 32px;
+  padding-bottom: 50px;
+}
+
+section {
+  margin-bottom: 24px;
+}
+
+.card,
+.game-card,
+.words-card,
+.difficulty-card,
+.bonus-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+/* ---------- HERO ---------- */
+
+.hero {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+  padding: 34px;
+  background: linear-gradient(135deg, #e5efdc, #f8f5e8);
+  border: 1px solid #dce8d5;
+  border-radius: 24px;
+}
+
+.hero-content {
+  flex: 1;
+}
+
+.hero h1 {
+  margin: 12px 0;
+  color: var(--green-dark);
+  font-size: clamp(28px, 4vw, 42px);
+  line-height: 1.2;
+}
+
+.hero p {
+  max-width: 620px;
+  color: #617263;
+}
+
+.hero-illustration {
+  flex-shrink: 0;
+  font-size: 90px;
+}
+
+.badge {
+  display: inline-block;
+  padding: 6px 12px;
+  background: #dcebd5;
+  color: var(--green-dark);
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.4px;
+}
+
+/* ---------- TOMBOL ---------- */
+
+.btn,
+button.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 11px 18px;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 750;
+  text-align: center;
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.btn:hover:not(:disabled),
+button.btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+}
+
+.btn-primary {
+  background: var(--green);
+  color: var(--white);
+  box-shadow: 0 5px 12px rgba(71, 122, 80, 0.18);
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: var(--green-dark);
+}
+
+.btn-secondary {
+  background: var(--green-light);
+  color: var(--green-dark);
+  border-color: #d7e5d0;
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background: #d6e7cf;
+}
+
+.btn-outline {
+  background: var(--white);
+  color: var(--green-dark);
+  border-color: var(--border);
+}
+
+.btn-outline:hover:not(:disabled) {
+  background: var(--green-pale);
+}
+
+.btn-warning {
+  background: #fff4d8;
+  color: #795719;
+  border-color: #f3e3b6;
+}
+
+/* Tombol mulai permainan */
+
+#startGameBtn {
+  width: 100%;
+  min-height: 50px;
+  margin-top: 10px;
+  background: var(--green);
+  color: var(--white);
+  font-size: 15px;
+  box-shadow: 0 5px 12px rgba(71, 122, 80, 0.15);
+}
+
+#startGameBtn:hover:not(:disabled) {
+  background: var(--green-dark);
+}
+
+#startGameBtn:disabled {
+  box-shadow: none;
+}
+
+/* ---------- PILIH LEVEL ---------- */
+
+.difficulty-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+  padding: 25px 28px;
+}
+
+.difficulty-info {
+  flex: 1;
+}
+
+.difficulty-info h2 {
+  margin: 10px 0 4px;
+  color: var(--green-dark);
+  font-size: 23px;
+}
+
+.difficulty-info p {
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+.difficulty-container {
+  width: min(100%, 300px);
+  flex-shrink: 0;
+}
+
+.difficulty-container label {
+  display: block;
+  margin-bottom: 7px;
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 750;
+}
+
+.difficulty-container select {
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 12px;
+  background: var(--white);
+  color: var(--green-dark);
+  border: 1px solid #d5e0d1;
+  border-radius: 11px;
+  cursor: pointer;
+}
+
+#difficultyInfo {
+  margin-top: 8px;
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+/* ---------- AREA PERMAINAN ---------- */
+
+.game-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  align-items: start;
+  gap: 24px;
+}
+
+.game-card {
+  min-width: 0;
+  padding: 24px;
+}
+
+.game-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.game-header h2,
+.words-card h2,
+.bonus-card h2 {
+  color: var(--green-dark);
+  font-size: 21px;
+}
+
+.game-header p {
+  margin-top: 3px;
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+.game-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* ---------- PAPAN HURUF ---------- */
+
+.letter-grid {
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  gap: 5px;
+  width: 100%;
+  max-width: 550px;
+  margin: 0 auto;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  touch-action: none;
+}
+
+.letter-cell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 1 / 1;
+  min-width: 0;
+  padding: 0;
+
+  background: #f2f6ed;
+  color: #365b42;
+  border: 1px solid #e5eddf;
+  border-radius: 8px;
+
+  font-size: clamp(10px, 1.5vw, 17px);
+  font-weight: 800;
+  line-height: 1;
+
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+
+  transition:
+    background 0.12s ease,
+    color 0.12s ease,
+    border-color 0.12s ease,
+    transform 0.12s ease;
+}
+
+.letter-cell:hover {
+  background: #e4efdc;
+  border-color: #c7dcc0;
+}
+
+.letter-cell.selecting,
+.letter-cell.selected {
+  background: #d4e9ca;
+  color: var(--green-dark);
+  border-color: #8db783;
+  transform: scale(0.96);
+}
+
+.letter-cell.found {
+  background: #477a50;
+  color: var(--white);
+  border-color: #477a50;
+}
+
+.letter-cell.hint,
+.letter-cell.hinted {
+  background: #ffe8a6;
+  color: #705019;
+  border-color: #e9c55f;
+  animation: hintPulse 0.8s ease-in-out 2;
+}
+
+/* Level Hard: 12 kolom */
+
+.letter-grid:has(.letter-cell:nth-child(144)) .letter-cell {
+  font-size: clamp(8px, 1.1vw, 13px);
+  border-radius: 5px;
+}
+
+/* Level Easy: 8 kolom */
+
+.letter-grid:has(.letter-cell:nth-child(64)) .letter-cell {
+  font-size: clamp(12px, 1.7vw, 19px);
+}
+
+/* Papan sebelum permainan dimulai */
+
+.game-not-started {
+  opacity: 0.75;
+}
+
+.game-not-started .letter-cell {
+  pointer-events: none;
+  cursor: not-allowed;
+}
+
+/* ---------- PESAN PERMAINAN ---------- */
+
+#message {
+  min-height: 48px;
+  margin-top: 18px;
+  padding: 12px 15px;
+  background: var(--green-pale);
+  color: var(--green-dark);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  font-size: 14px;
+  text-align: center;
+}
+
+/* ---------- DAFTAR KATA ---------- */
+
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 0;
+}
+
+.words-card {
+  padding: 22px;
+}
+
+.words-card h2 {
+  margin-bottom: 5px;
+}
+
+.words-description {
+  margin-bottom: 16px;
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+#wordList {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+}
+
+.word-item {
+  padding: 8px 7px;
+  overflow-wrap: anywhere;
+  background: #f5f7f1;
+  color: #49604d;
+  border: 1px solid #e7ece2;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 750;
+  text-align: center;
+  transition: background 0.2s ease;
+}
+
+.word-item.found {
+  background: #e0efda;
+  color: #397047;
+  border-color: #c7dfbd;
+  text-decoration: line-through;
+  opacity: 0.85;
+}
+
+/* ---------- PROGRES ---------- */
+
+.progress-section {
+  margin-top: 20px;
+}
+
+.progress-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 8px;
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+.progress-track {
+  width: 100%;
+  height: 9px;
+  overflow: hidden;
+  background: #e9eee5;
+  border-radius: 999px;
+}
+
+#progressBar {
+  width: 0;
+  height: 100%;
+  background: linear-gradient(90deg, #76a86c, #477a50);
+  border-radius: 999px;
+  transition: width 0.3s ease;
+}
+
+#progressText {
+  display: block;
+  margin-top: 8px;
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+/* ---------- TOMBOL RESET DAN PETUNJUK ---------- */
+
+#resetBtn,
+#hintBtn,
+#newGameBtn {
+  min-height: 42px;
+}
+
+#hintBtn:disabled {
+  opacity: 0.5;
+}
+
+/* ---------- BONUS CHALLENGE ---------- */
+
+.bonus-card {
+  padding: 22px;
+  background: linear-gradient(135deg, #fff9e9, #ffffff);
+  border-color: #f0e6c9;
+}
+
+.bonus-card h2 {
+  margin-bottom: 8px;
+}
+
+.bonus-card p {
+  color: #776b4e;
+  font-size: 13px;
+}
+
+/* ---------- FOOTER ---------- */
+
+footer {
+  padding: 25px 20px;
+  color: var(--text-muted);
+  border-top: 1px solid var(--border);
+  font-size: 13px;
+  text-align: center;
+}
+
+footer a {
+  color: var(--green);
+  text-decoration: none;
+}
+
+footer a:hover {
+  text-decoration: underline;
+}
+
+/* ---------- ANIMASI ---------- */
+
+@keyframes hintPulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(0.9);
+  }
+}
+
+/* ---------- TABLET ---------- */
+
+@media (max-width: 900px) {
+  .game-layout {
+    grid-template-columns: minmax(0, 1fr) 250px;
+    gap: 16px;
+  }
+
+  .game-card {
+    padding: 18px;
+  }
+
+  .words-card {
+    padding: 18px;
+  }
+
+  .difficulty-card {
+    gap: 18px;
+  }
+
+  .letter-grid {
+    gap: 4px;
+  }
+
+  .letter-cell {
+    border-radius: 6px;
+  }
+}
+
+/* ---------- HP ---------- */
+
+@media (max-width: 680px) {
+  header .header,
+  header .navbar,
+  header .topbar,
+  .container,
+  main {
+    width: calc(100% - 24px);
+  }
+
+  main {
+    padding-top: 18px;
+    padding-bottom: 30px;
+  }
+
+  header .header,
+  header .navbar,
+  header .topbar {
+    padding: 12px 0;
+  }
+
+  .logo,
+  .brand {
+    font-size: 16px;
+  }
+
+  .header-stats {
+    gap: 6px;
+  }
+
+  .stat-card {
+    min-width: 68px;
+    padding: 7px 9px;
+  }
+
+  .stat-label {
+    font-size: 10px;
+  }
+
+  .stat-value {
+    font-size: 16px;
+  }
+
+  .hero {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 24px 20px;
+    border-radius: 18px;
+  }
+
+  .hero h1 {
+    font-size: 30px;
+  }
+
+  .hero-illustration {
+    align-self: center;
+    font-size: 58px;
+  }
+
+  .difficulty-card {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 18px;
+    padding: 20px;
+  }
+
+  .difficulty-info h2 {
+    font-size: 21px;
+  }
+
+  .difficulty-container {
+    width: 100%;
+  }
+
+  .game-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .game-card {
+    padding: 14px;
+  }
+
+  .game-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+
+  .game-header h2 {
+    font-size: 19px;
+  }
+
+  .game-actions {
+    width: 100%;
+  }
+
+  .game-actions .btn {
+    flex: 1;
+  }
+
+  .letter-grid {
+    gap: 3px;
+    max-width: 100%;
+  }
+
+  .letter-cell {
+    border-radius: 4px;
+    font-size: clamp(9px, 2.7vw, 15px);
+  }
+
+  .letter-grid:has(.letter-cell:nth-child(144)) .letter-cell {
+    font-size: clamp(7px, 2vw, 11px);
+    border-radius: 3px;
+  }
+
+  .letter-grid:has(.letter-cell:nth-child(64)) .letter-cell {
+    font-size: clamp(11px, 3.5vw, 18px);
+  }
+
+  .sidebar {
+    gap: 14px;
+  }
+
+  .words-card,
+  .bonus-card {
+    padding: 18px;
+  }
+
+  #wordList {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ---------- HP KECIL ---------- */
+
+@media (max-width: 380px) {
+  .header-stats {
+    gap: 4px;
+  }
+
+  .stat-card {
+    min-width: 58px;
+    padding: 6px;
+  }
+
+  .logo,
+  .brand {
+    font-size: 14px;
+  }
+
+  .game-card {
+    padding: 10px;
+  }
+
+  .letter-grid {
+    gap: 2px;
+  }
+
+  .letter-cell {
+    border-radius: 3px;
+  }
+
+  .btn,
+  button.btn {
+    padding: 9px 11px;
+    font-size: 12px;
+  }
+}
+
+.game-not-started .letter-cell {
+  pointer-events: none;
+  cursor: not-allowed;
+}
+
+/* ---------- LAYAR HASIL PERMAINAN ---------- */
+
+.result-modal[hidden] {
+  display: none !important;
+}
+
+.result-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 20px;
+  background: rgba(25, 48, 32, 0.68);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+}
+
+.result-card {
+  width: 100%;
+  max-width: 430px;
+  padding: 32px 26px;
+
+  background: #ffffff;
+  border: 1px solid #e3e9df;
+  border-radius: 24px;
+
+  box-shadow: 0 25px 80px rgba(0, 0, 0, 0.2);
+  text-align: center;
+
+  animation: resultAppear 0.25s ease-out;
+}
+
+.result-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 76px;
+  height: 76px;
+  margin: 0 auto 18px;
+
+  background: #fff4d8;
+  border-radius: 50%;
+  font-size: 38px;
+}
+
+.result-badge {
+  display: inline-block;
+  padding: 6px 12px;
+
+  background: #e4efdf;
+  color: #244b35;
+  border-radius: 999px;
+
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.result-card h2 {
+  margin: 14px 0 8px;
+  color: #244b35;
+  font-size: 29px;
+  line-height: 1.25;
+}
+
+.result-card > p {
+  margin-bottom: 22px;
+  color: #748075;
+  font-size: 14px;
+}
+
+.final-score-box {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+
+  margin-bottom: 22px;
+  padding: 20px;
+
+  background: #f2f7ee;
+  border: 1px solid #e3e9df;
+  border-radius: 16px;
+}
+
+.final-score-box span {
+  color: #748075;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.final-score-box strong {
+  color: #477a50;
+  font-size: 48px;
+  line-height: 1.2;
+}
+
+.final-score-box small {
+  color: #748075;
+  font-size: 12px;
+}
+
+.result-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.result-actions .btn {
+  width: 100%;
+  min-height: 48px;
+}
+
+@keyframes resultAppear {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.97);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (max-width: 420px) {
+  .result-card {
+    padding: 26px 18px;
+  }
+
+  .result-card h2 {
+    font-size: 25px;
+  }
+
+  .final-score-box strong {
+    font-size: 42px;
+  }
+}
+
+.result-modal {
+  pointer-events: auto;
+}
+
+.result-card {
+  position: relative;
+  z-index: 1;
+  pointer-events: auto;
+}
+
+.result-actions {
+  position: relative;
+  z-index: 2;
+}
+
+.result-actions button {
+  position: relative;
+  z-index: 3;
+  pointer-events: auto;
+  cursor: pointer;
+}

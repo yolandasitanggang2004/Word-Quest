@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>WordQuest - Explore, Find & Learn!</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- INTRO / BIODATA SCREEN -->
+    <section id="introScreen" class="intro-screen">
+      <div class="intro-container">
+        <div class="intro-heading">
+          <span class="eyebrow">WELCOME TO</span>
+          <h1>Word<span>Quest</span></h1>
+          <p>Explore, Find & Learn!</p>
+        </div>
+
+        <div class="profile-card">
+          <div class="profile-left">
+            <div class="profile-photo-frame">
+              <img
+                src="images/yolanda.png"
+                alt="Yolanda Jesida Sitanggang"
+                class="profile-image"
+                onerror="
+                  this.style.display = 'none';
+                  document.getElementById('photoFallback').style.display =
+                    'flex';
+                "
+              />
+              <div id="photoFallback" class="photo-fallback">YS</div>
+            </div>
+
+            <span class="creator-label">WEBSITE CREATOR</span>
+            <h2>Yolanda Jesica Sitanggang</h2>
+            <p class="creator-description">
+              Creative Learner | English Education Student
+            </p>
+          </div>
+
+          <div class="profile-right">
+            <div class="biodata-heading">
+              <span class="section-label">GET TO KNOW ME</span>
+              <h2>Creator Biodata</h2>
+              <p>
+                This website was created as part of a Creative Entrepreneurship
+                course project.
+              </p>
+            </div>
+
+            <div class="biodata-list">
+              <div class="biodata-item">
+                <span class="biodata-icon">👤</span>
+                <div>
+                  <small>Full Name</small>
+                  <strong>Yolanda Jesida Sitanggang</strong>
+                </div>
+              </div>
+
+              <div class="biodata-item">
+                <span class="biodata-icon">🪪</span>
+                <div>
+                  <small>Student ID Number (NPM)</small>
+                  <strong>2301030041</strong>
+                </div>
+              </div>
+
+              <div class="biodata-item">
+                <span class="biodata-icon">🏛️</span>
+                <div>
+                  <small>Faculty</small>
+                  <strong>Faculty of Teacher Training and Education</strong>
+                </div>
+              </div>
+
+              <div class="biodata-item">
+                <span class="biodata-icon">📚</span>
+                <div>
+                  <small>Study Program</small>
+                  <strong>English Education Study Program</strong>
+                </div>
+              </div>
+
+              <div class="biodata-item">
+                <span class="biodata-icon">💡</span>
+                <div>
+                  <small>Course</small>
+                  <strong>Creative Entrepreneurship</strong>
+                </div>
+              </div>
+
+              <div class="biodata-item">
+                <span class="biodata-icon">🎓</span>
+                <div>
+                  <small>Institution</small>
+                  <strong>HKBP Nommensen University Pematangsiantar</strong>
+                </div>
+              </div>
+            </div>
+
+            <button id="startGameButton" class="start-button">
+              Mari Bermain
+              <span>→</span>
+            </button>
+          </div>
+        </div>
+
+        <p class="intro-footer">
+          © 2026 WordQuest. Learn English in a fun way.
+        </p>
+      </div>
+    </section>
+
+    <!-- MAIN WORDQUEST MENU -->
+    <main id="gameApp" hidden>
+      <header class="main-header">
+        <a href="#" class="logo" onclick="return false;">
+          Word<span>Quest</span>
+        </a>
+
+        <div class="header-tagline">Explore, Find & Learn!</div>
+      </header>
+
+      <section class="hero-section">
+        <div class="hero-content">
+          <span class="hero-label">LET'S PLAY AND LEARN</span>
+          <h1>Discover the World<br />of <span>Words!</span></h1>
+          <p>
+            Improve your English vocabulary through fun and exciting word search
+            games.
+          </p>
+        </div>
+
+        <div class="hero-decoration">
+          <div class="letter-box">W</div>
+          <div class="letter-box">O</div>
+          <div class="letter-box">R</div>
+          <div class="letter-box">D</div>
+        </div>
+      </section>
+
+      <section class="categories-section">
+        <div class="section-title">
+          <div>
+            <span class="section-label">CHOOSE YOUR CHALLENGE</span>
+            <h2>Explore Categories</h2>
+          </div>
+          <p>Choose a topic and start finding words!</p>
+        </div>
+
+        <div class="game-grid">
+          <article class="game-card garden-card">
+            <div class="game-icon">🌻</div>
+            <span class="card-number">01</span>
+            <h3>Garden</h3>
+            <p>Discover plants, flowers, and things in the garden.</p>
+            <a href="games/garden/garden.html" class="play-button">
+              Play Now <span>→</span>
+            </a>
+          </article>
+
+          <article class="game-card household-card">
+            <div class="game-icon">🏠</div>
+            <span class="card-number">02</span>
+            <h3>Household</h3>
+            <p>Find vocabulary related to objects around your home.</p>
+            <a href="games/household/household.html" class="play-button">
+              Play Now <span>→</span>
+            </a>
+          </article>
+
+          <article class="game-card sports-card">
+            <div class="game-icon">⚽</div>
+            <span class="card-number">03</span>
+            <h3>Sports</h3>
+            <p>Explore different sports and physical activities.</p>
+            <a href="games/sports/sports.html" class="play-button">
+              Play Now <span>→</span>
+            </a>
+          </article>
+
+          <article class="game-card clothing-card">
+            <div class="game-icon">👕</div>
+            <span class="card-number">04</span>
+            <h3>Clothing</h3>
+            <p>Learn the English names of clothes and accessories.</p>
+            <a href="games/clothing/clothing.html" class="play-button">
+              Play Now <span>→</span>
+            </a>
+          </article>
+
+          <article class="game-card professions-card">
+            <div class="game-icon">👩‍🏫</div>
+            <span class="card-number">05</span>
+            <h3>Professions</h3>
+            <p>Discover different jobs and professions.</p>
+            <a href="games/professions/professions.html" class="play-button">
+              Play Now <span>→</span>
+            </a>
+          </article>
+
+          <article class="game-card food-card">
+            <div class="game-icon">🍎</div>
+            <span class="card-number">06</span>
+            <h3>Food & Drinks</h3>
+            <p>Find words about delicious food and beverages.</p>
+            <a href="games/food-drinks/food-drinks.html" class="play-button">
+              Play Now <span>→</span>
+            </a>
+          </article>
+        </div>
+      </section>
+
+      <footer class="main-footer">
+        <h3>WordQuest</h3>
+        <p>Learn English, One Word at a Time.</p>
+        <small>© 2026 WordQuest. All Rights Reserved.</small>
+      </footer>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>

@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#244b35" />
+    <title>Sports Word Search | WordQuest</title>
+    <link rel="stylesheet" href="sports.css" />
+    <style>
+      .home-button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 7px;
+        padding: 10px 15px;
+        border: 1px solid rgba(255, 255, 255, 0.28);
+        border-radius: 12px;
+        background: #fff;
+        color: #244b35;
+        font-weight: 700;
+        text-decoration: none;
+        white-space: nowrap;
+        box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+      }
+      .home-button:hover {
+        background: #edf5ee;
+        transform: translateY(-1px);
+      }
+      @media (max-width: 560px) {
+        .home-button {
+          padding: 9px 11px;
+          font-size: 13px;
+        }
+        .home-button span {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="header">
+        <a class="brand" href="../../index.html" style="text-decoration: none">
+          ⚽ <span>WordQuest</span>
+        </a>
+        <a class="home-button" href="../../index.html?menu=1">
+          🏠 <span>Home</span>
+        </a>
+        <div class="header-stats">
+          <div class="stat-card">
+            <span class="stat-label">Score</span>
+            <strong class="stat-value" id="score">0</strong>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Time</span>
+            <strong class="stat-value" id="timer">03:00</strong>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-content">
+          <span class="badge">WORDQUEST CATEGORY</span>
+          <h1>🏠 Sports Word Search</h1>
+          <p>
+            Find the hidden English words about sports and physical activities.
+            Explore the letters, discover new vocabulary, and have fun!
+          </p>
+        </div>
+        <div class="hero-illustration" aria-hidden="true">🏆</div>
+      </section>
+
+      <section class="difficulty-card">
+        <div class="difficulty-info">
+          <span class="badge">CHOOSE YOUR CHALLENGE</span>
+          <h2>Ready to play?</h2>
+          <p>Select a difficulty level before starting the game.</p>
+        </div>
+        <div class="difficulty-container">
+          <label for="difficulty">Difficulty Level</label>
+          <select id="difficulty">
+            <option value="easy">Easy</option>
+            <option value="medium" selected>Medium</option>
+            <option value="hard">Hard</option>
+          </select>
+          <p id="difficultyInfo">Loading level...</p>
+          <button type="button" class="btn btn-primary" id="startGameBtn">
+            ▶ Start Game
+          </button>
+        </div>
+      </section>
+
+      <section class="game-layout">
+        <div class="game-card">
+          <div class="game-header">
+            <div>
+              <h2>🔎 Find the Words</h2>
+              <p>
+                Select letters in a straight line: horizontal, vertical, or
+                diagonal.
+              </p>
+            </div>
+            <div class="game-actions">
+              <button type="button" class="btn btn-secondary" id="resetBtn">
+                ↻ Reset
+              </button>
+              <button type="button" class="btn btn-warning" id="hintBtn">
+                💡 Hint (3)
+              </button>
+            </div>
+          </div>
+          <div
+            id="grid"
+            class="letter-grid game-not-started"
+            aria-label="Letter puzzle board"
+          ></div>
+          <p id="message" role="status">
+            Choose a level, then press Start Game!
+          </p>
+        </div>
+
+        <aside class="sidebar">
+          <div class="words-card">
+            <h2>📝 Word List</h2>
+            <p class="words-description">Find all the sports words below.</p>
+            <div id="wordList"></div>
+            <div class="progress-section">
+              <div class="progress-header">
+                <span>Progress</span>
+                <strong id="progress">0/8</strong>
+              </div>
+              <div class="progress-track">
+                <div id="progressBar"></div>
+              </div>
+              <span id="progressText">0 dari 8 kata ditemukan</span>
+            </div>
+          </div>
+
+          <div class="bonus-card">
+            <h2>⚽ Vocabulary Tip</h2>
+            <p>
+              Think about your favorite sports and equipment. Learning their
+              English names is a fun way to build vocabulary!
+            </p>
+          </div>
+        </aside>
+      </section>
+    </main>
+
+    <footer>
+      <p>
+        WordQuest · Sports Word Search ·
+        <a href="../../index.html">← Back to all games</a>
+      </p>
+      <p id="currentYear"></p>
+    </footer>
+
+    <div id="resultModal" class="result-modal" hidden>
+      <div
+        class="result-card"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="resultTitle"
+      >
+        <div id="resultIcon" class="result-icon">⏰</div>
+        <span class="result-badge">GAME RESULTS</span>
+        <h2 id="resultTitle">Time's Up!</h2>
+        <p id="resultMessage">The game time is over. Keep practicing!</p>
+        <div class="final-score-box">
+          <span>Final Score</span>
+          <strong id="finalScore">0</strong>
+          <small id="finalProgress">0 dari 8 kata ditemukan</small>
+        </div>
+        <div class="result-actions">
+          <button type="button" id="playAgainBtn" class="btn btn-primary">
+            🔄 Play Again
+          </button>
+          <a
+            href="../../index.html"
+            class="btn btn-outline"
+            style="text-decoration: none"
+            >🏠 Back to Menu</a
+          >
+        </div>
+      </div>
+    </div>
+
+    <script>
+      document.getElementById("currentYear").textContent =
+        new Date().getFullYear();
+    </script>
+    <script src="sports.js"></script>
+  </body>
+</html>
